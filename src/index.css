@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-obsidian: #141210;
+  --color-obsidian-soft: #1d1a16;
+  --color-alabaster: #f1ece4;
+  --color-alabaster-soft: #faf7f2;
+  --color-stone-warm: #e6dfd4;
+  --color-brass: #c9a77c;
+  --color-brass-dark: #9c794e;
+  --color-ink: #171412;
+  --color-ink-muted: #5a5248;
+  --color-cream: #f4efe7;
+  --color-cream-muted: #b7afa2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-obsidian);
+    color: var(--color-cream);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes subtleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slowProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-fade-up {
+  animation: subtleFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-progress-line {
+  transform-origin: left center;
+  animation: slowProgress 7s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-progress-line {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
