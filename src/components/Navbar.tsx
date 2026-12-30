@@ -1,18 +1,23 @@
 import { useEffect, useState } from 'react';
-import { Menu, Search, X } from 'lucide-react';
+import { User as FirebaseUser } from 'firebase/auth';
+import { Menu, Search, User, X } from 'lucide-react';
 
 interface NavbarProps {
   cartCount: number;
+  user: FirebaseUser | null;
   onOpenSearch: () => void;
   onOpenCart: () => void;
+  onOpenAccount: () => void;
   onOpenJournal: () => void;
   onNavigateSection: (sectionId: string) => void;
 }
 
 export function Navbar({
   cartCount,
+  user,
   onOpenSearch,
   onOpenCart,
+  onOpenAccount,
   onOpenJournal,
   onNavigateSection,
 }: NavbarProps) {
@@ -104,6 +109,28 @@ export function Navbar({
               className="w-9 h-9 flex items-center justify-center text-[#F4EFE7]/90 hover:text-[#C9A77C] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A77C]"
             >
               <Search className="w-[18px] h-[18px] stroke-[1.5]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenAccount}
+              aria-label={user ? `Open account for ${user.displayName || user.email}` : 'Sign in'}
+              className="w-9 h-9 flex items-center justify-center text-[#F4EFE7]/90 hover:text-[#C9A77C] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A77C]"
+            >
+              {user?.photoURL ? (
+                <img
+                  src={user.photoURL}
+                  alt={user.displayName || 'Account'}
+                  referrerPolicy="no-referrer"
+                  className="w-6 h-6 rounded-full object-cover border border-[#C9A77C]/60"
+                />
+              ) : user ? (
+                <span className="w-6 h-6 rounded-full border border-[#C9A77C]/70 text-[#E4C9A1] text-[10px] font-medium flex items-center justify-center">
+                  {(user.displayName || user.email || 'M')[0].toUpperCase()}
+                </span>
+              ) : (
+                <User className="w-[18px] h-[18px] stroke-[1.5]" />
+              )}
             </button>
 
             <button
@@ -203,6 +230,16 @@ export function Navbar({
                 {item.label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenAccount();
+              }}
+              className="py-5 text-left font-serif text-3xl text-[#E4C9A1] border-b border-[#F4EFE7]/12 hover:text-[#F4EFE7] transition-colors cursor-pointer"
+            >
+              {user ? 'Your Account' : 'Sign In'}
+            </button>
           </nav>
 
           <div className="pt-8 text-[12px] tracking-[0.06em] text-[#B7AFA2]">

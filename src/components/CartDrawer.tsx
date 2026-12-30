@@ -7,6 +7,8 @@ import { ResilientImage } from './ResilientImage';
 interface CartDrawerProps {
   open: boolean;
   items: CartItem[];
+  defaultName?: string;
+  defaultEmail?: string;
   onClose: () => void;
   onUpdateQuantity: (productId: string, variantLabel: string, delta: number) => void;
   onRemoveItem: (productId: string, variantLabel: string) => void;
@@ -18,6 +20,8 @@ type DrawerStep = 'bag' | 'checkout' | 'confirmed';
 export function CartDrawer({
   open,
   items,
+  defaultName = '',
+  defaultEmail = '',
   onClose,
   onUpdateQuantity,
   onRemoveItem,
@@ -52,6 +56,15 @@ export function CartDrawer({
       setStep('bag');
     }
   }, [open, step]);
+
+  useEffect(() => {
+    if (defaultName && !customerName) {
+      setCustomerName(defaultName);
+    }
+    if (defaultEmail && !email) {
+      setEmail(defaultEmail);
+    }
+  }, [defaultName, defaultEmail]);
 
   if (!open) return null;
 
