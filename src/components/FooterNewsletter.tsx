@@ -113,7 +113,7 @@ export function FooterNewsletter({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-9 text-[12px] leading-[1.45] text-[#D2C9BC]">
               <div className="flex items-center gap-3">
                 <Truck className="w-4 h-4 text-[#C9A77C] stroke-[1.5] shrink-0" />
-                <span>Free Shipping Over $200</span>
+                <span>Free Shipping Over ₦250,000.00</span>
               </div>
               <div className="flex items-center gap-3">
                 <Lock className="w-4 h-4 text-[#C9A77C] stroke-[1.5] shrink-0" />
@@ -132,11 +132,11 @@ export function FooterNewsletter({
       <div className="border-t border-[#F4EFE7]/10 bg-[#12100E]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 py-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[12px] text-[#B7AFA2]">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="font-serif text-[17px] tracking-[0.22em] text-[#F4EFE7]">
-              MDV
+            <span className="font-serif text-[17px] tracking-[0.08em] text-[#F4EFE7]">
+              MDV Scents And Footwears
             </span>
             <span aria-hidden="true">·</span>
-            <span>© 2026 MDV Scents and Footwears</span>
+            <span>© 2026</span>
           </div>
 
           <nav
@@ -173,7 +173,7 @@ export function FooterNewsletter({
             </button>
           </nav>
 
-          <p className="tracking-[0.06em]">Lagos · Milan · Grasse</p>
+          <p className="tracking-[0.06em]">Nationwide</p>
         </div>
       </div>
     </footer>

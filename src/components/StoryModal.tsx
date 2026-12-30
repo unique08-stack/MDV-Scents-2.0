@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { useEffect } from 'react';
+import { X } from 'lucide-react';
 import { STORY_CHAPTERS } from '../data/catalog';
 import { ResilientImage } from './ResilientImage';
 
@@ -10,11 +10,8 @@ interface StoryModalProps {
 }
 
 export function StoryModal({ open, onClose, onExploreShop }: StoryModalProps) {
-  const [chapterIdx, setChapterIdx] = useState(0);
-
   useEffect(() => {
     if (!open) return;
-    setChapterIdx(0);
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -28,7 +25,7 @@ export function StoryModal({ open, onClose, onExploreShop }: StoryModalProps) {
 
   if (!open) return null;
 
-  const chapter = STORY_CHAPTERS[chapterIdx];
+  const chapter = STORY_CHAPTERS[0];
 
   return (
     <div
@@ -52,20 +49,42 @@ export function StoryModal({ open, onClose, onExploreShop }: StoryModalProps) {
         </button>
 
         <div className="md:col-span-7 relative min-h-[280px] md:min-h-[520px] bg-[#141210]">
-          <ResilientImage
-            key={chapter.number}
-            src={chapter.image}
-            alt={chapter.title}
-            darkFallback
-            className="w-full h-full object-cover object-center animate-fade-up"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#191613]/80 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#191613]/40" />
+          {chapter.secondaryImage ? (
+            <div className="w-full h-full grid grid-cols-2 gap-[1px] bg-[#141210]">
+              <div className="relative h-full overflow-hidden bg-[#0B0A09]">
+                <ResilientImage
+                  src={chapter.image}
+                  alt="MDV signature fragrances display"
+                  darkFallback
+                  category="fragrance"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div className="relative h-full overflow-hidden bg-[#141210]">
+                <ResilientImage
+                  src={chapter.secondaryImage}
+                  alt="MDV curated footwear collection"
+                  darkFallback
+                  category="footwear"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+            </div>
+          ) : (
+            <ResilientImage
+              src={chapter.image}
+              alt={chapter.title}
+              darkFallback
+              className="w-full h-full object-cover object-center animate-fade-up"
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#191613]/75 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#191613]/40 pointer-events-none" />
         </div>
 
         <div className="md:col-span-5 p-8 md:p-12 flex flex-col justify-between overflow-y-auto">
           <div>
             <p className="text-[12px] tracking-[0.16em] uppercase text-[#C9A77C] mb-3">
-              Chapter {chapter.number} · {chapter.subtitle}
+              {chapter.subtitle}
             </p>
             <h2 className="font-serif text-[34px] md:text-[40px] leading-[1.06] font-normal text-[#F4EFE7] mb-6">
               {chapter.title}
@@ -75,37 +94,7 @@ export function StoryModal({ open, onClose, onExploreShop }: StoryModalProps) {
             </p>
           </div>
 
-          <div className="pt-10 mt-8 border-t border-[#F4EFE7]/12 space-y-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setChapterIdx(
-                      (prev) => (prev - 1 + STORY_CHAPTERS.length) % STORY_CHAPTERS.length
-                    )
-                  }
-                  aria-label="Previous chapter"
-                  className="w-10 h-10 rounded-full border border-[#F4EFE7]/25 flex items-center justify-center hover:border-[#C9A77C] hover:text-[#C9A77C] transition-colors cursor-pointer"
-                >
-                  <ArrowLeft className="w-4 h-4 stroke-[1.5]" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setChapterIdx((prev) => (prev + 1) % STORY_CHAPTERS.length)
-                  }
-                  aria-label="Next chapter"
-                  className="w-10 h-10 rounded-full border border-[#F4EFE7]/25 flex items-center justify-center hover:border-[#C9A77C] hover:text-[#C9A77C] transition-colors cursor-pointer"
-                >
-                  <ArrowRight className="w-4 h-4 stroke-[1.5]" />
-                </button>
-              </div>
-              <span className="text-[12px] tabular-nums text-[#B7AFA2]">
-                {chapter.number} / 0{STORY_CHAPTERS.length}
-              </span>
-            </div>
-
+          <div className="pt-10 mt-8 border-t border-[#F4EFE7]/12">
             <button
               type="button"
               onClick={() => {

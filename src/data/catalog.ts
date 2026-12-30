@@ -9,6 +9,8 @@ import {
 export const IMAGES = {
   heroPerfume: '/src/assets/images/hero_mdv_perfume_1798650292817.jpg',
   heroFootwear: '/src/assets/images/hero_mdv_footwear_1798650292937.jpg',
+  userHeroPerfume: '/assets/aistudio/Luxury_Men_s_Cologne___Signature_Scents___018ff39e.jfif',
+  userHeroFootwear: '/assets/aistudio/Trendy_Shoes_Collection____Stylish_Footwear_Aesthetic_3a26d6c2.jfif',
   perfumeDay: '/src/assets/images/product_perfume_day_1798650293099.jpg',
   perfumeEvening: '/src/assets/images/product_perfume_evening_1798650294681.jpg',
   shoeLoafer: '/src/assets/images/product_shoe_loafer_1798650294660.jpg',
@@ -26,24 +28,24 @@ export const HERO_SLIDES: HeroSlide[] = [
     titleAccent: 'Stay.',
     titleEnd: '',
     description:
-      'Small-batch extraits and hand-lasted calfskin footwear crafted for quieter mornings and bolder evenings.',
+      'Discover the art of refined living through an exquisite selection of fragrance, thoughtfully curated for those who appreciate elegance, sophistication and timeless luxury.',
     ctaLabel: 'Explore Collections',
     targetFilter: 'all',
     type: 'single',
-    image: IMAGES.heroPerfume,
+    image: IMAGES.userHeroPerfume,
   },
   {
     index: '02',
-    kicker: 'Hand-Lasted Italian Calfskin',
+    kicker: 'Curated Footwear Collection',
     titleStart: 'Steps Built',
     titleAccent: 'To Last.',
     titleEnd: '',
     description:
-      'Full-grain leather loafers and Goodyear-welted Chelsea boots shaped to mold effortlessly to your stride.',
+      'Exceptional footwear for every occasion, bringing comfort, confidence and timeless style into every step.',
     ctaLabel: 'Shop Footwear',
     targetFilter: 'footwear',
     type: 'single',
-    image: IMAGES.heroFootwear,
+    image: IMAGES.userHeroFootwear,
   },
   {
     index: '03',
@@ -52,12 +54,12 @@ export const HERO_SLIDES: HeroSlide[] = [
     titleAccent: 'One Mark.',
     titleEnd: '',
     description:
-      'Discover evening oud extraits paired with obsidian calfskin boots — curated to anchor every room you enter.',
-    ctaLabel: 'Shop Evening & Boots',
-    targetFilter: 'evening-oud',
+      'Discover designer scents paired with curated footwear — styled together to define every room you enter.',
+    ctaLabel: 'Explore Both',
+    targetFilter: 'all',
     type: 'split',
-    image: IMAGES.perfumeEvening,
-    secondaryImage: IMAGES.shoeBoot,
+    image: IMAGES.userHeroPerfume,
+    secondaryImage: IMAGES.userHeroFootwear,
   },
 ];
 
@@ -460,27 +462,12 @@ export const PRODUCTS: Product[] = [
 export const STORY_CHAPTERS: StoryChapter[] = [
   {
     number: '01',
-    title: 'Botanical Maceration',
-    subtitle: 'Grasse, France',
-    description:
-      'Every MDV fragrance rests undisturbed for eight to twelve weeks in dark glass vessels. This unhurried maceration softens sharp alcohol edges so oud, amber, and citrus unfold seamlessly on skin.',
-    image: IMAGES.heroPerfume,
-  },
-  {
-    number: '02',
-    title: 'Hand-Lasted Calfskin',
-    subtitle: 'Marche, Italy',
-    description:
-      'Our footwear begins with full-grain vegetable-tanned hides cut by hand and stretched across wooden lasts for forty-eight hours. The result is a silhouette that holds its curve while softening around your foot.',
-    image: IMAGES.heroFootwear,
-  },
-  {
-    number: '03',
     title: 'Two Signatures, One Presence',
     subtitle: 'The MDV Atelier',
     description:
       'The way you enter a room begins with how you walk and what lingers after you leave. MDV Scents and Footwears designs both rituals side by side — restrained, tactile, and built to outlast passing seasons.',
-    image: IMAGES.perfumeEvening,
+    image: IMAGES.userHeroPerfume,
+    secondaryImage: IMAGES.userHeroFootwear,
   },
 ];
 

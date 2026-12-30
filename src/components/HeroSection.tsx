@@ -39,6 +39,7 @@ export function HeroSection({ onExplore, onWatchStory }: HeroSectionProps) {
       {/* Background Media Layer */}
       {HERO_SLIDES.map((item, idx) => {
         const isActive = idx === activeSlide;
+        const isPerfumeSingle = item.type === 'single' && idx === 0;
         return (
           <div
             key={item.index}
@@ -48,45 +49,59 @@ export function HeroSection({ onExplore, onWatchStory }: HeroSectionProps) {
             aria-hidden={!isActive}
           >
             {item.type === 'single' ? (
-              <ResilientImage
-                src={item.image}
-                alt={`${item.titleStart} ${item.titleAccent}`}
-                darkFallback
-                loading={idx === 0 ? 'eager' : 'lazy'}
-                category={item.targetFilter === 'footwear' ? 'footwear' : 'fragrance'}
-                className={`w-full h-full object-cover object-[72%_45%] transition-transform duration-[7000ms] ease-out ${
-                  isActive ? 'scale-[1.03]' : 'scale-100'
-                }`}
-              />
-            ) : (
-              <div className="w-full h-full grid grid-cols-1 md:grid-cols-12">
+              <div className="w-full h-full grid grid-cols-1 md:grid-cols-12 bg-[#0B0A09]">
                 <div className="hidden md:block md:col-span-5 bg-[#141210]" />
-                <div className="col-span-1 md:col-span-7 grid grid-cols-2 h-full">
-                  <div className="relative h-full overflow-hidden">
+                <div className="col-span-1 md:col-span-7 relative h-full overflow-hidden flex items-center justify-center bg-[#0B0A09]">
+                  <ResilientImage
+                    src={item.image}
+                    alt={`${item.titleStart} ${item.titleAccent}`}
+                    darkFallback
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    category={item.targetFilter === 'footwear' ? 'footwear' : 'fragrance'}
+                    className={`w-full h-full ${
+                      isPerfumeSingle ? 'object-contain object-center md:object-[center_60%]' : 'object-cover object-center'
+                    } transition-transform duration-[7000ms] ease-out ${
+                      isActive ? 'scale-[1.03]' : 'scale-100'
+                    }`}
+                  />
+                  {/* Soft edge blending into the left obsidian panel */}
+                  <div className="hidden md:block absolute inset-y-0 left-0 w-36 bg-gradient-to-r from-[#141210] via-[#141210]/70 to-transparent" />
+                </div>
+              </div>
+            ) : (
+              <div className="w-full h-full grid grid-cols-1 md:grid-cols-12 bg-[#141210]">
+                <div className="hidden md:block md:col-span-5 bg-[#141210]" />
+                <div className="col-span-1 md:col-span-7 grid grid-cols-2 gap-[1px] bg-[#141210] h-full relative">
+                  <div className="relative h-full overflow-hidden bg-[#0B0A09]">
                     <ResilientImage
                       src={item.image}
-                      alt="MDV Nocturne Oud extrait bottle"
+                      alt="MDV signature fragrances display"
                       darkFallback
                       category="fragrance"
-                      className="w-full h-full object-cover object-center"
+                      className={`w-full h-full object-cover object-center transition-transform duration-[7000ms] ease-out ${
+                        isActive ? 'scale-[1.03]' : 'scale-100'
+                      }`}
                     />
                   </div>
-                  <div className="relative h-full overflow-hidden">
+                  <div className="relative h-full overflow-hidden bg-[#141210]">
                     <ResilientImage
                       src={item.secondaryImage || item.image}
-                      alt="MDV Sovereign Chelsea Boot"
+                      alt="MDV curated footwear wall"
                       darkFallback
                       category="footwear"
-                      className="w-full h-full object-cover object-center"
+                      className={`w-full h-full object-cover object-center transition-transform duration-[7000ms] ease-out ${
+                        isActive ? 'scale-[1.03]' : 'scale-100'
+                      }`}
                     />
                   </div>
+                  <div className="hidden md:block absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-[#141210] via-[#141210]/65 to-transparent pointer-events-none" />
                 </div>
               </div>
             )}
 
             {/* Measured contrast scrims so left editorial copy is always WCAG AA+ */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#141210]/95 via-[#141210]/65 to-[#141210]/15" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#141210]/85 via-transparent to-[#141210]/35" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#141210]/96 via-[#141210]/78 md:via-[#141210]/45 to-[#141210]/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#141210]/88 via-transparent to-[#141210]/40" />
           </div>
         );
       })}
@@ -118,9 +133,9 @@ export function HeroSection({ onExplore, onWatchStory }: HeroSectionProps) {
           </button>
         </div>
 
-        {/* Bottom Controls Row: Slide Number Indicators & Watch Story Trigger */}
+        {/* Bottom Controls Row: Clean Hairline Slide Bars (no numbers) & Watch Story Trigger */}
         <div className="mt-16 lg:mt-24 flex flex-wrap items-end justify-between gap-8">
-          <div className="flex items-center gap-8" role="tablist" aria-label="Hero slides">
+          <div className="flex items-center gap-3.5" role="tablist" aria-label="Hero slides">
             {HERO_SLIDES.map((item, idx) => {
               const isActive = idx === activeSlide;
               return (
@@ -129,20 +144,15 @@ export function HeroSection({ onExplore, onWatchStory }: HeroSectionProps) {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  aria-label={`View slide ${item.index}`}
+                  aria-label={`View slide ${idx + 1}`}
                   onClick={() => setActiveSlide(idx)}
-                  className="group flex flex-col items-start gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A77C]"
+                  className="py-2 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A77C]"
                 >
                   <span
-                    className={`text-[12px] tabular-nums tracking-[0.08em] transition-colors ${
-                      isActive
-                        ? 'text-[#F4EFE7]'
-                        : 'text-[#F4EFE7]/45 group-hover:text-[#F4EFE7]/75'
+                    className={`relative block h-[2px] bg-[#F4EFE7]/25 overflow-hidden transition-all duration-300 ${
+                      isActive ? 'w-14' : 'w-8 hover:bg-[#F4EFE7]/45'
                     }`}
                   >
-                    {item.index}
-                  </span>
-                  <span className="relative w-12 h-[1px] bg-[#F4EFE7]/25 overflow-hidden">
                     {isActive && (
                       <span
                         key={`${activeSlide}-${isPaused}`}

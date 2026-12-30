@@ -25,8 +25,8 @@ export function PhilosophySection({ onOpenStory }: PhilosophySectionProps) {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#141210]/90 via-[#141210]/35 to-[#141210]/70" />
           <div className="relative lg:absolute inset-0 p-8 md:p-12 lg:p-16 flex flex-col justify-between">
-            <blockquote className="font-serif italic text-[22px] md:text-[26px] leading-[1.35] text-[#F4EFE7] max-w-[230px]">
-              “More than a scent or a shoe, a quiet signature.”
+            <blockquote className="font-serif italic text-[21px] md:text-[25px] leading-[1.35] text-[#F4EFE7] max-w-[310px]">
+              “Curated fragrances. Refined footwear. Effortless luxury. Because every detail tells a story.”
             </blockquote>
             <p className="text-[12px] tracking-[0.14em] uppercase text-[#C9A77C] mt-12 lg:mt-0">
               Grasse · Marche · Lagos

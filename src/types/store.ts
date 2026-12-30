@@ -115,4 +115,5 @@ export interface StoryChapter {
   subtitle: string;
   description: string;
   image: string;
+  secondaryImage?: string;
 }

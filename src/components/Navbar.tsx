@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, Search, ShoppingBag, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 
 interface NavbarProps {
   cartCount: number;
@@ -46,7 +46,7 @@ export function Navbar({
             : 'bg-gradient-to-b from-[#141210]/75 via-[#141210]/30 to-transparent'
         }`}
       >
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 h-[72px] flex items-center justify-between gap-8">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-16 h-[72px] flex items-center justify-between gap-2 sm:gap-6 md:gap-8">
           {/* Zone 1: Brand Wordmark */}
           <a
             href="#top"
@@ -54,10 +54,10 @@ export function Navbar({
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="font-serif text-[22px] md:text-[25px] font-medium tracking-[0.26em] text-[#F4EFE7] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A77C]"
-            aria-label="MDV Scents and Footwears Home"
+            className="font-serif text-[15px] sm:text-[19px] md:text-[21px] font-medium tracking-[0.04em] sm:tracking-[0.06em] md:tracking-[0.08em] text-[#F4EFE7] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A77C]"
+            aria-label="MDV Scents And Footwears Home"
           >
-            MDV
+            MDV Scents And Footwears
           </a>
 
           {/* Zone 2: Clean Single-Line Nav Links */}
@@ -96,7 +96,7 @@ export function Navbar({
           </nav>
 
           {/* Zone 3: Search & Bag Action Zone */}
-          <div className="flex items-center gap-5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-4 shrink-0">
             <button
               type="button"
               onClick={onOpenSearch}
@@ -110,11 +110,56 @@ export function Navbar({
               type="button"
               onClick={onOpenCart}
               aria-label={`Open shopping bag with ${cartCount} items`}
-              className="h-9 px-1 flex items-center gap-2 text-[#F4EFE7]/90 hover:text-[#C9A77C] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A77C]"
+              className="relative w-10 h-10 flex items-center justify-center text-[#F4EFE7] hover:text-[#E4C9A1] transition-colors cursor-pointer shrink-0 bg-transparent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A77C]"
             >
-              <ShoppingBag className="w-[18px] h-[18px] stroke-[1.5]" />
-              <span className="text-[13px] tabular-nums tracking-[0.02em]">
-                ({cartCount})
+              <span className="relative inline-flex items-center justify-center w-[26px] h-[26px]">
+                <svg
+                  viewBox="0 0 26 26"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-[24px] h-[24px]"
+                  aria-hidden="true"
+                >
+                  {/* Perspective top flap */}
+                  <path
+                    d="M5 9.5L7.6 6.2H18.4L21 9.5"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  {/* Main rounded bag outline */}
+                  <path
+                    d="M5 9.5H21V19.6C21 20.9255 19.9255 22 18.6 22H7.4C6.07452 22 5 20.9255 5 19.6V9.5Z"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinejoin="round"
+                  />
+                  {/* Curved front handle */}
+                  <path
+                    d="M9.4 12.6C9.4 14.5882 11.0118 16.2 13 16.2C14.9882 16.2 16.6 14.5882 16.6 12.6"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                {cartCount === 0 ? (
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-[1px] right-[0px] w-[10px] h-[10px] rounded-full bg-[#D5B58B] ring-[2.5px] transition-all ${
+                      scrolled ? 'ring-[#141210]' : 'ring-[#141210]/90'
+                    }`}
+                  />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -top-[1px] -right-[2px] min-w-[15px] h-[15px] px-[3px] rounded-full bg-[#D5B58B] text-[#141210] ring-[2px] flex items-center justify-center text-[9px] font-semibold leading-none tabular-nums transition-all ${
+                      scrolled ? 'ring-[#141210]' : 'ring-[#141210]/90'
+                    }`}
+                  >
+                    {cartCount > 9 ? '9+' : cartCount}
+                  </span>
+                )}
               </span>
             </button>
 
